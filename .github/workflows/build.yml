@@ -46,14 +46,15 @@ on:
         options:
           - "true"
           - "false"
-  schedule:
-    - cron: "0 18 * * 0"
-  push:
-    branches: [main]
-    paths:
-      - "configs/**"
-      - "scripts/**"
-      - ".github/workflows/build.yml"
+# 要关闭每周日自动全量编译并避免修改 configs、scripts 或 workflow 触发，只需要改 on: 块：删掉 schedule 和 push，只保留 workflow_dispatch 手动触发。
+#   schedule:
+#     - cron: "0 18 * * 0"
+#  push:
+#    branches: [main]
+#    paths:
+#      - "configs/**"
+#      - "scripts/**"
+#      - ".github/workflows/build.yml"
 
 permissions:
   contents: write
